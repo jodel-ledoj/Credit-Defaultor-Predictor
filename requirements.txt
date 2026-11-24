@@ -1,0 +1,32 @@
+# AAI4001 Final Project – Group 7
+# Exact versions used to train and serialize AAI4001_FinalProject_Group7_pipeline.joblib.
+# The .joblib file must be loaded with the same scikit-learn / imbalanced-learn / xgboost versions.
+# Requires Python >= 3.12.
+
+# Core ML (needed to load the pipeline)
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+xgboost==3.4.1
+joblib==1.6.0
+scipy==1.18.1
+
+# Notebook: analysis, plots, interpretability, data loading
+shap==0.54.1
+matplotlib==3.11.2
+seaborn==0.13.2
+xlrd==2.0.2
+requests==2.34.2
+nbconvert
+ipykernel
+
+# Deployment
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.13.5
+streamlit==1.67.0
+
+# Tests
+pytest
+httpx
