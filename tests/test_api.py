@@ -1,4 +1,5 @@
 # Tests for the FastAPI backend. Run from the project folder with:  python -m pytest -q
+import math
 import sys
 from pathlib import Path
 
@@ -61,3 +62,18 @@ def test_missing_field_is_rejected():
 ])
 def test_invalid_values_are_rejected(field, value):
     assert client.post('/predict', json={**HIGH_RISK, field: value}).status_code == 422
+
+
+def test_explain_matches_prediction():
+    p = client.post('/predict', json=HIGH_RISK).json()['default_probability']
+    r = client.post('/explain', json=HIGH_RISK)
+    assert r.status_code == 200
+    body = r.json()
+    assert len(body['contributions']) == 23
+    # base value + all contributions should give back the predicted probability
+    log_odds = body['base_value'] + sum(c['value'] for c in body['contributions'])
+    assert abs(1 / (1 + math.exp(-log_odds)) - p) < 0.01
+
+
+def test_explain_rejects_bad_input():
+    assert client.post('/explain', json={**HIGH_RISK, 'SEX': 3}).status_code == 422
